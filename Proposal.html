@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My [Partner/Girlfriend/Boyfriend]?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #e91e63;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .buttons {
+            margin-top: 30px;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #yes {
+            background: #4caf50;
+            color: white;
+        }
+        #yes:hover {
+            background: #45a049;
+        }
+        #no {
+            background: #f44336;
+            color: white;
+        }
+        #no:hover {
+            background: #da190b;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2em;
+            animation: float 5s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+        #response {
+            margin-top: 20px;
+            font-size: 1.5em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Will You Be My [Girlfriend/Boyfriend/Partner]?</h1>
+        <img src="your-photo.jpg" alt="A photo of us" /> <!-- Replace with your image path -->
+        <p>Hey [Crush's Name],</p>
+        <p>I've been wanting to tell you this for a while. You're amazing, kind, and make my heart skip a beat every time I see you. From the moment we met, I knew there was something special. Will you make me the happiest person and say yes to being my [girlfriend/boyfriend/partner]?</p>
+        <p>Love, [Your Name]</p>
+        <div class="buttons">
+            <button id="yes">Yes! 💖</button>
+            <button id="no">No 😢</button>
+        </div>
+        <div id="response"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 500);
+
+        // Button responses
+        document.getElementById('yes').addEventListener('click', () => {
+            document.getElementById('response').innerHTML = 'Yay! I love you! 🎉';
+            document.getElementById('response').style.display = 'block';
+            confetti(); // Confetti effect
+        });
+
+        document.getElementById('no').addEventListener('click', () => {
+            document.getElementById('response').innerHTML = 'That\'s okay, I\'ll always cherish our friendship. 😊';
+            document.getElementById('response').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
